@@ -5,7 +5,7 @@ from django.utils import timezone
 from .models import Position, Candidate, Vote
 
 def home_view(request):
-    return render(request, 'voting/home.html')
+    return render(request, 'vote/home.html')
 
 
 @login_required
@@ -30,7 +30,7 @@ def vote_view(request):
         messages.success(request, "Vote submitted!")
         return redirect('results')
 
-    return render(request, 'voting/vote.html', {'positions': positions})
+    return render(request, 'vote/vote.html', {'positions': positions})
 
 
 def results_view(request):
@@ -38,6 +38,6 @@ def results_view(request):
 
     for position in positions:
         if timezone.now() < position.deadline:
-            return render(request, 'voting/locked.html')
+            return render(request, 'vote/locked.html')
 
-    return render(request, 'voting/results.html', {'positions': positions})
+    return render(request, 'vote/results.html', {'positions': positions})

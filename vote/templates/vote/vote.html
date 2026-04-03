@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<form method="POST">
+{% csrf_token %}
+
+{% for position in positions %}
+<h4>{{ position.name }}</h4>
+
+{% for candidate in position.candidate_set.all %}
+<input type="radio" name="{{ position.id }}" value="{{ candidate.id }}">
+{{ candidate.name }}
+<br>
+{% endfor %}
+
+{% endfor %}
+
+<button class="btn btn-success">Submit</button>
+</form>
+
+{% endblock %}
